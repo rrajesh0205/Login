@@ -10,7 +10,17 @@ def index(request):
 def test(request):
     return render(request, 'test.html')
 
-    
+def scene1(request):
+    return render(request, 'scene1.html')
+
+def scene2(request):
+    return render(request, 'scene2.html')
+
+def scene3(request):
+    return render(request, 'scene3.html')
+
+def scene4(request): 
+    return render(request, 'scene4.html')
 
 def logout(request):
     auth.logout(request)
@@ -43,20 +53,20 @@ def register(request):
         if password1 == password2:
             if User.objects.filter(username=username).exists():
                 messages.info(request, 'The Username has been taken')
-                return redirect('register')
+                return redirect('scene1')
 
             elif User.objects.filter(email=email).exists():
                 messages.info(request, 'The email exists in the Database already')
-                return redirect('register')
+                return redirect('scene2')
             else:
                 user = User.objects.create_user(first_name=first_name, last_name=last_name, username=username,  password=password1, email=email)
                 user.save()
                 messages.info(request, 'User created. Please Login to Continue...')
-                return redirect('index')
+                return redirect('scene4')
         else:
             print("The Passwords are not matching")
-            return redirect('register')
-        return redirect('/')
+            return redirect('scene3')
+        
     else:
         return render(request,'register.html')    
 
