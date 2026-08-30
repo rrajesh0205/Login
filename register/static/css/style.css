@@ -1084,8 +1084,9 @@ margin-left: 160px;
       color: #000; }
 
 .form-control {
-	margin-top: 200px;
-	margin-left: 160px;
+	margin-top: 188px;
+	margin-left: 156px;
+  width: 100%;
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
   -ms-box-shadow: none;
@@ -1104,10 +1105,12 @@ margin-left: 160px;
     border: 1px solid #000; }
 
 input[type="text"] {
-  height: 50px; }
+  height: 50px;
+   }
 
 input[type="password"] {
-  height: 50px; }
+  height: 50px;
+}
   
 
 .form-group {
